@@ -3,9 +3,12 @@
 @section('title', 'Editar equipamento | TechFix')
 
 @section('content')
-<div class="mb-4">
-    <h1 class="h3 mb-1">Editar equipamento</h1>
-    <p class="text-secondary mb-0">{{ $equipment->brand }} {{ $equipment->model }}</p>
+<div class="tf-page-heading">
+    <div>
+        <div class="tf-breadcrumb">Equipamentos&nbsp; / &nbsp;Editar</div>
+        <h1 class="tf-page-title">Editar equipamento</h1>
+        <p class="tf-page-description">{{ $equipment->brand }} {{ $equipment->model }}</p>
+    </div>
 </div>
 
 @include('equipments._form', [

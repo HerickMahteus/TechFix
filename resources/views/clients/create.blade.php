@@ -3,9 +3,12 @@
 @section('title', 'Novo cliente | TechFix')
 
 @section('content')
-<div class="mb-4">
-    <h1 class="h3 mb-1">Novo cliente</h1>
-    <p class="text-secondary mb-0">Informe os dados do cliente.</p>
+<div class="tf-page-heading">
+    <div>
+        <div class="tf-breadcrumb">Clientes&nbsp; / &nbsp;Novo cliente</div>
+        <h1 class="tf-page-title">Novo cliente</h1>
+        <p class="tf-page-description">Informe os dados do cliente.</p>
+    </div>
 </div>
 
 @include('clients._form', [

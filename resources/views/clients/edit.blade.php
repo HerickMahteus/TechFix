@@ -3,9 +3,12 @@
 @section('title', 'Editar cliente | TechFix')
 
 @section('content')
-<div class="mb-4">
-    <h1 class="h3 mb-1">Editar cliente</h1>
-    <p class="text-secondary mb-0">{{ $client->name }}</p>
+<div class="tf-page-heading">
+    <div>
+        <div class="tf-breadcrumb">Clientes&nbsp; / &nbsp;Editar</div>
+        <h1 class="tf-page-title">Editar cliente</h1>
+        <p class="tf-page-description">{{ $client->name }}</p>
+    </div>
 </div>
 
 @include('clients._form', [

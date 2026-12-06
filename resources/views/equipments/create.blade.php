@@ -3,9 +3,12 @@
 @section('title', 'Novo equipamento | TechFix')
 
 @section('content')
-<div class="mb-4">
-    <h1 class="h3 mb-1">Novo equipamento</h1>
-    <p class="text-secondary mb-0">Associe o equipamento a um cliente existente.</p>
+<div class="tf-page-heading">
+    <div>
+        <div class="tf-breadcrumb">Equipamentos&nbsp; / &nbsp;Novo equipamento</div>
+        <h1 class="tf-page-title">Novo equipamento</h1>
+        <p class="tf-page-description">Associe o equipamento a um cliente existente.</p>
+    </div>
 </div>
 
 @include('equipments._form', [

@@ -33,6 +33,14 @@ class ServiceOrderController extends Controller
         return view('service-orders.index', compact('orders', 'technicians'));
     }
 
+    public function show(ServiceOrder $serviceOrder): View
+    {
+        $this->authorize('view', $serviceOrder);
+        $serviceOrder->load(['client', 'equipment', 'technician']);
+
+        return view('service-orders.show', compact('serviceOrder'));
+    }
+
     public function create(): View
     {
         $this->authorize('create', ServiceOrder::class);

@@ -122,6 +122,41 @@ class AuthAndServiceOrderAccessTest extends TestCase
         ]);
     }
 
+    public function test_dashboard_and_order_details_follow_service_order_visibility(): void
+    {
+        $technician = User::factory()->create(['role' => 'technician']);
+        $otherTechnician = User::factory()->create(['role' => 'technician']);
+        $ownOrder = $this->createOrder($technician, 'OS-DASH-OWN');
+        $otherOrder = $this->createOrder($otherTechnician, 'OS-DASH-OTHER');
+
+        $this->actingAs($technician)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('OS-DASH-OWN')
+            ->assertDontSee('OS-DASH-OTHER');
+
+        $this->actingAs($technician)
+            ->get(route('service-orders.show', $ownOrder))
+            ->assertOk()
+            ->assertSee('OS-DASH-OWN');
+
+        $this->actingAs($technician)
+            ->get(route('service-orders.show', $otherOrder))
+            ->assertForbidden();
+
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('OS-DASH-OWN')
+            ->assertSee('OS-DASH-OTHER');
+
+        $this->actingAs($admin)
+            ->get(route('service-orders.show', $otherOrder))
+            ->assertOk()
+            ->assertSee('OS-DASH-OTHER');
+    }
+
     private function createOrder(User $technician, string $code): ServiceOrder
     {
         $client = Client::create([
